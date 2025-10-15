@@ -39,7 +39,7 @@ class ArithmeticLogicUnit:
             case _:
                 raise ValueError("Unknown bit-operation type")
 
-        sign_e = (val_a >> 63) & 1
+        sign_e = (val_e >> 63) & 1
 
         self._reg.set_flag("cf", False)
         self._reg.set_flag("of", False)

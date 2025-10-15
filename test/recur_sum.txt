@@ -1,0 +1,10 @@
+xor %rcx, %rcx
+jmp $7
+test %rdi, %rdi
+je $9
+add %rdi, %rcx
+sub $1, %rdi
+jmp $2
+mov $8, %rdi
+jmp $2
+mov %rcx, %rax

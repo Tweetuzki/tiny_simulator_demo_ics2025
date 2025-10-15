@@ -1,0 +1,11 @@
+mov $8, %rdi
+mov $16, %rax
+mov $0, 0(%rax)
+mov $1, 8(%rax)
+mov $0, %rdx
+mov (%rax,%rdx,8), %rcx
+add 8(%rax,%rdx,8), %rcx
+mov %rcx, 16(%rax,%rdx,8)
+add $1, %rdx
+cmp %rdi, %rdx
+jl $5
