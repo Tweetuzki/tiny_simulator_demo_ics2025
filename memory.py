@@ -10,8 +10,8 @@ class Memory:
         return result
 
     def set_uint64(self, index, value):
-        for k in range(index, index+8):
-            self._memory[k] = (value >> (k * 4)) & 0xFF
+        for k in range(8):
+            self._memory[index + k] = (value >> (k * 4)) & 0xFF
 
     def print_debug(self, left=0, right=None):
         if right is None:
@@ -59,13 +59,11 @@ class Register:
     def get_reg(self, index):
         if index.startswith('%'):
             index = index[1:]
-        assert index != "rflags", "Cannot use rflags explicitly"
         return self._regs[index]
 
     def set_reg(self, index, value):
         if index.startswith('%'):
             index = index[1:]
-        assert index != "rflags", "Cannot use rflags explicitly"
         self._regs[index] = value
 
     def get_flag(self, index):

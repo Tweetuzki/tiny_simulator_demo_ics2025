@@ -1,5 +1,8 @@
+from arithmetic_logic_unit import ArithmeticLogicUnit
+from decoder import Decoder
 from inst_fetcher import InstFetcher, Instruction, InstType
 from memory import Register, Memory
+from operand import Operand
 
 
 class VirtualMachine:
@@ -7,6 +10,8 @@ class VirtualMachine:
         self.reg = Register()
         self.memory = Memory(mem_size)
         self.fetcher = InstFetcher(self.reg)
+        self.alu = ArithmeticLogicUnit(self.reg)
+        self.decoder = Decoder(self.reg, self.memory)
 
         self.reg.set_reg("rsp", mem_size)
 
@@ -26,102 +31,101 @@ class VirtualMachine:
                 inst = self.fetcher.fetch()
                 match inst.get_inst_type():
                     case InstType.ADD:
-                        self._execute_add(inst)
+                        self._execute_add(inst.get_ope1(), inst.get_ope2())
                     case InstType.SUB:
-                        self._execute_sub(inst)
+                        self._execute_sub(inst.get_ope1(), inst.get_ope2())
                     case InstType.AND:
-                        self._execute_and(inst)
+                        self._execute_and(inst.get_ope1(), inst.get_ope2())
                     case InstType.OR:
-                        self._execute_or(inst)
+                        self._execute_or(inst.get_ope1(), inst.get_ope2())
                     case InstType.XOR:
-                        self._execute_xor(inst)
+                        self._execute_xor(inst.get_ope1(), inst.get_ope2())
                     case InstType.TEST:
-                        self._execute_test(inst)
+                        self._execute_test(inst.get_ope1(), inst.get_ope2())
                     case InstType.CMP:
-                        self._execute_cmp(inst)
+                        self._execute_cmp(inst.get_ope1(), inst.get_ope2())
                     case InstType.MOV:
-                        self._execute_mov(inst)
+                        self._execute_mov(inst.get_ope1(), inst.get_ope2())
+                    case InstType.CALL:
+                        self._execute_call(inst.get_ope1())
                     case InstType.JMP:
-                        self._execute_jmp(inst)
+                        self._execute_jmp(inst.get_ope1())
                     case InstType.JE:
-                        self._execute_je(inst)
+                        self._execute_je(inst.get_ope1())
                     case InstType.JNE:
-                        self._execute_jne(inst)
+                        self._execute_jne(inst.get_ope1())
                     case InstType.JLE:
-                        self._execute_jle(inst)
+                        self._execute_jle(inst.get_ope1())
                     case InstType.JL:
-                        self._execute_jl(inst)
+                        self._execute_jl(inst.get_ope1())
                     case InstType.JGE:
-                        self._execute_jge(inst)
+                        self._execute_jge(inst.get_ope1())
                     case InstType.JG:
-                        self._execute_jg(inst)
+                        self._execute_jg(inst.get_ope1())
+                    case InstType.PUSH:
+                        self._execute_push(inst.get_ope1())
+                    case InstType.POP:
+                        self._execute_pop(inst.get_ope1())
                     case InstType.RET:
-                        self._execute_ret(inst)
+                        self._execute_ret()
             except EOFError:
                 break
 
-    def _execute_add(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.ADD
+    def _execute_add(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_sub(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.SUB
+    def _execute_sub(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_and(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.AND
+    def _execute_and(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_or(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.OR
+    def _execute_or(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_xor(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.XOR
+    def _execute_xor(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_test(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.TEST
+    def _execute_test(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_cmp(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.CMP
+    def _execute_cmp(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_mov(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.MOV
+    def _execute_mov(self, ope1: Operand, ope2: Operand):
         raise NotImplementedError()
 
-    def _execute_jmp(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JMP
+    def _execute_call(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_je(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JE
+    def _execute_jmp(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_jne(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JNE
+    def _execute_je(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_jle(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JLE
+    def _execute_jne(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_jl(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JL
+    def _execute_jle(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_jge(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JGE
+    def _execute_jl(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_jg(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.JG
+    def _execute_jge(self, ope: Operand):
         raise NotImplementedError()
 
-    def _execute_ret(self, inst: Instruction):
-        assert inst.get_inst_type() == InstType.RET
+    def _execute_jg(self, ope: Operand):
+        raise NotImplementedError()
+
+    def _execute_push(self, ope: Operand):
+        raise NotImplementedError()
+
+    def _execute_pop(self, ope: Operand):
+        raise NotImplementedError()
+
+    def _execute_ret(self):
         raise NotImplementedError()
 
 

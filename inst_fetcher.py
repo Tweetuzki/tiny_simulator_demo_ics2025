@@ -15,7 +15,7 @@ class InstFetcher:
             for line in f:
                 self._inst.append(Instruction.from_str(line))
 
-    def fetch(self):
+    def fetch(self) -> Instruction:
         rip = self._reg_ctx.get_reg("rip")
         self._reg_ctx.set_reg("rip", rip+1)
         if rip >= len(self._inst):

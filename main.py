@@ -16,15 +16,11 @@ def main():
 
     assert args.file is not None, "Iterative mode not supported yet"
 
-    vm = VirtualMachine(64)
+    vm = VirtualMachine(128)
     vm.load(file)
 
-    vm.print_debug()
-    inst = vm.fetcher.fetch()
-    print(inst)
-    vm.print_debug()
-
     vm.execute()
+    vm.print_debug()
 
 
 
