@@ -1,0 +1,18 @@
+add %rax, %rbx
+sub $42, %rcx
+test %rcx, %rdx
+cmp %r8, %r15
+mov 0x1000, %rdx
+mov 8(%rbx), %rax
+mov (%rax,%rbx), %rcx
+mov 16(%rax,%rbx), %rdx
+mov (,%rcx,4), %rsi
+mov 32(,%rcx,4), %rdi
+mov (%rax,%rcx,4), %r8
+mov 64(%rax,%rcx,8), %r9
+call %rax
+push %rbp
+pop %rbp
+jmp 0x1000
+je 8(%rbx)
+ret
