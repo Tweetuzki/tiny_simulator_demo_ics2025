@@ -46,6 +46,17 @@ def _execute_add(self, ope1, ope2):
     self.decoder.write(ope2, val_e)
 ```
 
+## Testing
+
+实现完成后，可用 `test/test_virtual_machine.py` 验证功能是否正确：
+
+```bash
+python3 test/test_virtual_machine.py   # 只用标准库，无需安装依赖
+uv run pytest                          # 或者用 pytest（已作为 dev 依赖写在 pyproject.toml）
+```
+
+这些用例覆盖了所有 `_execute_xxx` 的功能（算术/位运算与标志位、各种内存寻址、条件跳转、栈与子程序），全部通过即说明实现无误。
+
 ## Limitations
 
 - 支持的操作种类有限
